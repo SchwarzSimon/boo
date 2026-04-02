@@ -1,4 +1,4 @@
-name: Automated Checks
+name: CreatePR
 
 on:
   workflow_dispatch:
