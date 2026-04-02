@@ -1,0 +1,14 @@
+name: Automated Checks
+
+on:
+  push:
+
+jobs:
+  test-code:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - id: comment
+      shell: bash
+      run: |
+        echo "Hello, world"
