@@ -2,6 +2,7 @@ name: Automated Checks
 
 on:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test-code:
