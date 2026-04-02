@@ -21,6 +21,6 @@ jobs:
         git config user.name "GitHub Actions"
         git config user.email "a@b.com"
         git commit -m "Add test.txt"
-        git push origin test-branch
+        git push origin test-branch -f
         echo "Test branch pushed"
         gh pr create --title "Test PR" --body "This is a test PR created by GitHub Actions" --head test-branch
