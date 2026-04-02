@@ -1,0 +1,26 @@
+name: Automated Checks
+
+on:
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  test-code:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - id: comment
+      shell: bash
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        git checkout -b test-branch
+        echo "Hello, world" > test.txt
+        git add test.txt
+        git config user.name "GitHub Actions"
+        git config user.email "a@b.com"
+        git commit -m "Add test.txt"
+        git push origin test-branch
+        echo "Test branch pushed"
+        gh pr create --title "Test PR" --body "This is a test PR created by GitHub Actions" --head test-branch
